@@ -1,0 +1,4 @@
+books/*/source/
+books/*/reference/
+*.pdf
+
