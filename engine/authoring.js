@@ -20,9 +20,13 @@ export const table = (spec) => ({ table: spec });
  * An answer written straight onto the page: `text` centred in the page-point
  * rectangle x0,y0–x1,y1 (e.g. just above a printed blank line), framed in red.
  * A box whose steps are all pins reveals one pin per tap. `{ left: true }`
- * starts the text at x0 instead of centring it.
+ * starts the text at x0 instead of centring it. `{ dy: n }` nudges the text
+ * n points down, so a tall piece such as a fraction can sit with its bar on
+ * the printed line instead of straddling it.
  */
-export const pin = (x0, y0, x1, y1, text, opt = {}) => ({ table: { at: { xs: [x0, x1], ys: [y0, y1] }, rows: [[text]], pin: opt.left ? "left" : true } });
+export const pin = (x0, y0, x1, y1, text, opt = {}) => ({
+  table: { at: { xs: [x0, x1], ys: [y0, y1] }, rows: [[text]], pin: opt.left ? "left" : true, dy: opt.dy || 0 },
+});
 
 /** Tree branches where every stage has the same choices: grow(["H", "T"], ["1", "2"]). */
 export const grow = (...stages) => (stages.length ? stages[0].map((s) => (stages.length > 1 ? [s, grow(...stages.slice(1))] : s)) : []);

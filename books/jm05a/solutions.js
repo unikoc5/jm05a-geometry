@@ -89,8 +89,10 @@ export const SOLUTIONS = [
     boxes: [{
       bare: true,
       steps: [
-        pin(120, 710, 168, 731, "$\\dfrac{1}{4}$"),
-        pin(127, 746, 175, 767, "$\\dfrac{7}{2}$"),
+        // A fraction is taller than the printed answer line, so it is pushed
+        // down until its bar rests on that line instead of straddling it.
+        pin(120, 710, 168, 731, "$\\dfrac{1}{4}$", { dy: 5 }),
+        pin(127, 746, 175, 767, "$\\dfrac{7}{2}$", { dy: 5 }),
       ],
     }],
   },

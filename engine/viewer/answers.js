@@ -284,7 +284,10 @@ function tableHTML(spec) {
       return `<div${cls(v, r, c).replace('class="', 'class="tc ') || ' class="tc"'} style="${box}">${content(v)}</div>`;
     }).join("")).join("");
     if (spec.pin) {
-      return `<div class="tbo pin${spec.pin === "left" ? " left" : ""}" style="left:calc(${xs[0]}px - var(--qx));top:calc(${ys[0]}px - var(--qy));width:${xs[xs.length - 1] - xs[0]}px;height:${ys[ys.length - 1] - ys[0]}px">${body}</div>`;
+      // `dy` slides the text down inside its cell, so a fraction can rest its
+      // bar on the printed line rather than sit centred over it.
+      const dy = spec.dy ? ` + ${spec.dy}px * var(--k, 1)` : "";
+      return `<div class="tbo pin${spec.pin === "left" ? " left" : ""}" style="left:calc(${xs[0]}px - var(--qx));top:calc(${ys[0]}px - var(--qy)${dy});width:${xs[xs.length - 1] - xs[0]}px;height:${ys[ys.length - 1] - ys[0]}px">${body}</div>`;
     }
     return `<div class="tbo" style="width:${xs[xs.length - 1] - xs[0]}px;height:${ys[ys.length - 1] - ys[0]}px">${body}</div>`;
   }
